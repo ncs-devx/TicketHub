@@ -11,7 +11,9 @@ import {
   providedIn: 'root',
 })
 export class TicketService {
+  //testar local
   //private readonly apiUrl = 'http://localhost:5000/tickets';
+  //Porta do Docker
   private readonly apiUrl = 'http://localhost:8080/tickets';
 
   constructor(private http: HttpClient) {}
