@@ -1,0 +1,119 @@
+<div class="layout">
+  <!-- FORM -->
+  <div>
+    <app-ticket-form (ticketCriado)="onTicketCriado()"></app-ticket-form>
+  </div>
+
+  <!-- LIST -->
+  <div>
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">{{ tickets.length }}</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num aberto">{{ totalAbertos }}</div>
+        <div class="stat-label">Abertos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num concluido">{{ totalConcluidos }}</div>
+        <div class="stat-label">Concluídos</div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button
+        class="filter-btn"
+        [class.active]="filtroAtual === 'todos'"
+        (click)="filtrar('todos')"
+      >
+        Todos
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="filtroAtual === TicketStatus.Aberto"
+        (click)="filtrar(TicketStatus.Aberto)"
+      >
+        Aberto
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="filtroAtual === TicketStatus.EmAndamento"
+        (click)="filtrar(TicketStatus.EmAndamento)"
+      >
+        Em Andamento
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="filtroAtual === TicketStatus.Concluido"
+        (click)="filtrar(TicketStatus.Concluido)"
+      >
+        Concluído
+      </button>
+    </div>
+
+    <!-- LOADING / ERRO -->
+    <div class="empty-state" *ngIf="carregando">⏳ Carregando chamados...</div>
+    <div class="empty-state" *ngIf="!carregando && erro">⚠️ {{ erro }}</div>
+    <div
+      class="empty-state"
+      *ngIf="!carregando && !erro && ticketsFiltrados.length === 0"
+    >
+      📋 Nenhum chamado encontrado.
+    </div>
+
+    <!-- TICKETS -->
+    <div class="ticket-list" *ngIf="!carregando && !erro">
+      <div class="ticket-item" *ngFor="let ticket of ticketsFiltrados">
+        <div class="ticket-info">
+          <div class="ticket-title">{{ ticket.titulo }}</div>
+          <div class="ticket-meta">
+            <span class="ticket-id">#{{ ticket.id }}</span>
+            <span>{{ formatarData(ticket.dataCriacao) }}</span>
+          </div>
+          <div class="ticket-desc">{{ ticket.descricao }}</div>
+        </div>
+        <div class="ticket-actions">
+          <span class="status-badge status-{{ ticket.status }}">{{
+            statusLabel[ticket.status]
+          }}</span>
+          <select
+            (change)="alterarStatus(ticket.id, +$any($event.target).value)"
+          >
+            <option
+              [value]="TicketStatus.Aberto"
+              [selected]="ticket.status === TicketStatus.Aberto"
+            >
+              Aberto
+            </option>
+            <option
+              [value]="TicketStatus.EmAndamento"
+              [selected]="ticket.status === TicketStatus.EmAndamento"
+            >
+              Em Andamento
+            </option>
+            <option
+              [value]="TicketStatus.Concluido"
+              [selected]="ticket.status === TicketStatus.Concluido"
+            >
+              Concluído
+            </option>
+          </select>
+          <button
+            class="btn-concluir"
+            (click)="concluir(ticket.id)"
+            [disabled]="ticket.status === TicketStatus.Concluido"
+          >
+            {{
+              ticket.status === TicketStatus.Concluido
+                ? "✓ Concluído"
+                : "✓ Concluir"
+            }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

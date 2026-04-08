@@ -1,0 +1,28 @@
+<div class="card">
+  <div class="card-title">Novo Chamado</div>
+
+  <div class="form-group">
+    <label>Título</label>
+    <input
+      type="text"
+      [(ngModel)]="titulo"
+      placeholder="Ex: Erro no relatório X"
+      maxlength="100"
+    />
+  </div>
+
+  <div class="form-group">
+    <label>Descrição</label>
+    <textarea
+      [(ngModel)]="descricao"
+      placeholder="Descreva o problema em detalhes..."
+      maxlength="500"
+    ></textarea>
+  </div>
+
+  <div class="erro" *ngIf="erro">{{ erro }}</div>
+
+  <button class="btn" (click)="submit()" [disabled]="carregando">
+    {{ carregando ? "Abrindo..." : "Abrir Chamado" }}
+  </button>
+</div>
