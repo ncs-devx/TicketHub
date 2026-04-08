@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ./TicketHub.API
+      dockerfile: Dockerfile
+    container_name: tickethub-api
+    ports:
+      - "8080:8080"
+    volumes:
+      - tickethub-data:/app/data
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend-angular
+      dockerfile: Dockerfile
+    container_name: tickethub-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  tickethub-data:
